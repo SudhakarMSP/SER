@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Emotion Output</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #4a148c, #ff6f61);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+        .spectrogram {
+            margin-top: 20px;
+        }
+        .result {
+            font-size: 28px;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Speech Emotion Analysis</h1>
+        <div class="spectrogram">
+            <img id="spectrogramImage" src="" alt="Spectrogram">
+        </div>
+        <div class="result" id="resultText"></div>
+    </div>
+
+    <script>
+        // Get parameters from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const imageData = urlParams.get('image');
+        const resultText = urlParams.get('result');
+
+        // Set spectrogram image
+        if (imageData) {
+            const img = document.getElementById('spectrogramImage');
+            img.src = 'data:image/png;base64,' + imageData;
+        }
+
+        // Set result text
+        if (resultText) {
+            document.getElementById('resultText').textContent = resultText;
+        }
+    </script>
+</body>
+</html>

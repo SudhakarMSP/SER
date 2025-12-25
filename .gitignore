@@ -1,0 +1,5 @@
+*.zip
+RAVDESS
+data/
+datasets/
+__pycache__
